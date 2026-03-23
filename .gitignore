@@ -1,0 +1,14 @@
+# Local deploy runtime (DB volumes, logs)
+deploy/data/
+deploy/log/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/

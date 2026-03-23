@@ -1,0 +1,33 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: skyline_mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: skyline
+      MYSQL_USER: skyline
+      MYSQL_PASSWORD: skyline_db_pass
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./data/mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  skyline:
+    image: skyline:local
+    container_name: skyline
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    ports:
+      - "9999:9999"
+    volumes:
+      - ./etc/skyline.yaml:/etc/skyline/skyline.yaml:ro
+      - ./log:/var/log/skyline
