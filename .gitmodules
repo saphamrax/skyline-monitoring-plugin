@@ -1,6 +1,6 @@
 [submodule "skyline-apiserver"]
 	path = skyline-apiserver
-	url = https://github.com/openstack/skyline-apiserver.git
+	url = git@github.com:saphamrax/skyline-apiserver.git
 [submodule "skyline-console"]
 	path = skyline-console
-	url = https://github.com/openstack/skyline-console.git
+	url = git@github.com:saphamrax/skyline-console.git
