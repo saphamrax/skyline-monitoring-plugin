@@ -1,5 +1,9 @@
 # Compute Monitoring Tab (Instance Dropdown)
 
+## Detailed Documentation
+- Architecture: `docs/compute-monitoring-tab-architecture.md`
+- Runtime flows: `docs/compute-monitoring-tab-flows.md`
+
 ## Summary
 This change adds a dedicated **Monitoring** entry under the **Compute** navigation. Users can select an instance by **instance name** via a dropdown and view the same monitoring charts previously available inside **Instance Detail -> Monitoring**.
 
